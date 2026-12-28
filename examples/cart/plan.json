@@ -1,0 +1,53 @@
+{
+ "title": "Rolling cart", "subtitle": "Example booklet", "out": "booklet.pdf",
+ "tools": ["Hex key 2.5 mm", "Soldering iron", "Tweezers"],
+ "safety": ["The soldering iron and the threaded inserts are hot: hold the inserts with tweezers."],
+ "ready": ["All printed parts are printed and cleaned."],
+ "final_view": [-56, 30],
+ "icons": {"Tweezers": "tweezers"},
+ "parts": {
+  "tweezers": {"mesh": "mesh/tweezers.stl", "color": "#b9bdc2", "name": "Tweezers", "attached": true, "icon_view": [-70, 12]},
+  "deck": {"mesh": "mesh/deck.stl", "color": "#8a9097", "name": "Deck", "ref": "print 1"},
+  "block": {"mesh": "mesh/block.stl", "color": "#f2cd37", "name": "Axle block", "ref": "print 2"},
+  "wheel": {"mesh": "mesh/wheel_hub.stl", "color": "#f2cd37", "name": "Wheel", "ref": "print 3", "paint": [{"mesh": "mesh/wheel_tyre.stl", "color": "#33363a"}]},
+  "tray": {"mesh": "mesh/tray.stl", "color": "#2f7fb8", "name": "Tray", "ref": "print 4"},
+  "insert": {"make": {"type": "insert", "d": 3, "length": 5, "outer": 4.6}, "color": "#c9a24a", "name": "Threaded insert M3 x 5, outside 4.6 mm"},
+  "m3x8": {"make": {"type": "screw", "d": 3, "length": 8}, "color": "#2b2b2b", "name": "Screw M3 x 8", "ruler": true},
+  "axle": {"make": {"type": "rod", "d": 5, "length": 92}, "color": "#b9bdc2", "name": "Rod 5 x 92 mm", "ruler": true}
+ },
+ "bom": {"deck": 1, "block": 2, "wheel": 4, "tray": 1, "insert": 4, "m3x8": 4, "axle": 2},
+ "models": {
+  "cart": {"how": "pages", "view": [-56, 38], "steps": [
+   {"add": [{"part": "deck"}]},
+   {"add": [
+     {"part": "insert", "at": [-40, -26, 1], "from": [0, 0, 30], "snap": true},
+     {"part": "insert", "at": [-40, 26, 1], "from": [0, 0, 30], "snap": true},
+     {"part": "insert", "at": [40, -26, 1], "from": [0, 0, 30], "snap": true},
+     {"part": "insert", "at": [40, 26, 1], "from": [0, 0, 30], "snap": true}],
+    "tools": ["Soldering iron", "Tweezers"], "signs": [{"sign": "heat", "text": "220 °C"}],
+    "check": {"focus": [40, -26, 6], "radius": 12, "view": [-56, 30]}},
+   {"add": [
+     {"part": "block", "at": [-40, 0, 6], "from": [0, 0, 40]},
+     {"part": "block", "at": [40, 0, 6], "from": [0, 0, 40]}]},
+   {"add": [
+     {"part": "m3x8", "at": [-40, -26, 10], "from": [0, 0, 32]},
+     {"part": "m3x8", "at": [-40, 26, 10], "from": [0, 0, 32]},
+     {"part": "m3x8", "at": [40, -26, 10], "from": [0, 0, 32]},
+     {"part": "m3x8", "at": [40, 26, 10], "from": [0, 0, 32]}],
+    "tools": ["Hex key 2.5 mm"], "view": [-56, 68]},
+   {"view": [-56, 38], "add": [
+     {"part": "axle", "at": [-40, 46, 18], "rot": [90, 0, 0], "from": [0, -110, 0]},
+     {"part": "axle", "at": [40, 46, 18], "rot": [90, 0, 0], "from": [0, -110, 0]}]},
+   {"add": [
+     {"part": "wheel", "at": [-40, -36, 18], "rot": [90, 0, 0], "from": [0, -40, 0], "snap": true},
+     {"part": "wheel", "at": [40, -36, 18], "rot": [90, 0, 0], "from": [0, -40, 0], "snap": true},
+     {"part": "wheel", "at": [-40, 36, 18], "rot": [-90, 0, 0], "from": [0, 40, 0], "snap": true},
+     {"part": "wheel", "at": [40, 36, 18], "rot": [-90, 0, 0], "from": [0, 40, 0], "snap": true}]}
+  ]},
+  "main": {"view": [-56, 30], "steps": [
+   {"add": [{"model": "cart", "at": [0, 0, 34], "rot": [180, 0, 0]}]},
+   {"add": [{"part": "tray", "at": [0, 0, 34], "from": [0, 0, 45]}],
+    "sheet": {"view": [-56, 30], "moves": [{"at": [20, -60, 4], "by": [60, 0, 0], "both": true}]}}
+  ]}
+ }
+}

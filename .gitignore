@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+/pages/
+/my-cart/
+/OUT/
+report.json
+report.check.json
+report.part.json
